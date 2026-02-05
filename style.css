@@ -1,0 +1,389 @@
+ * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        height: 100%;
+      }
+
+      body {
+        font-family: "Georgia", "Times New Roman", serif;
+        background: linear-gradient(
+          135deg,
+          var(--soft-cream) 0%,
+          var(--blush-pink) 50%,
+          var(--muted-lavender) 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-x: hidden;
+        margin: 0;
+      }
+
+      /* Floating hearts background */
+      .hearts-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 20px;
+        opacity: 0;
+        animation: floatHeart 15s infinite;
+        color: rgba(255, 182, 193, 0.3);
+      }
+
+      @keyframes floatHeart {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.6;
+        }
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Page fade in */
+      .page-container {
+        opacity: 0;
+        animation: fadeIn 2s ease-in forwards;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 900px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Envelope container */
+      .envelope-wrapper {
+        perspective: 1000px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 1000px;
+      }
+
+      .envelope {
+        position: relative;
+        width: 320px;
+        height: 200px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+
+      .envelope:hover {
+        transform: scale(1.05);
+      }
+
+      .envelope.opened {
+        cursor: default;
+        pointer-events: none;
+      }
+
+      /* Envelope back */
+      .envelope-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #f4e4e6 0%, #e8d5d8 100%);
+        border-radius: 4px;
+        box-shadow:
+          0 10px 40px rgba(0, 0, 0, 0.3),
+          inset 0 -2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Envelope flap */
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-top: 120px solid #d4b5b8;
+        transform-origin: top center;
+        transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 3;
+        filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+      }
+
+      .envelope.opened .envelope-flap {
+        transform: rotateX(180deg);
+      }
+
+      /* Envelope front fold */
+      .envelope-front {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-bottom: 100px solid #e8d5d8;
+        z-index: 2;
+      }
+
+      /* Letter */
+      .letter {
+        position: absolute;
+        width: 280px;
+        background: linear-gradient(to bottom, #fffcf8 0%, #faf7f2 100%);
+        border-radius: 4px;
+        padding: 30px;
+        box-shadow:
+          0 5px 20px rgba(0, 0, 0, 0.2),
+          inset 0 1px 2px rgba(255, 255, 255, 0.8);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1;
+        max-height: 200vh;
+        overflow-y: auto;
+      }
+
+      .envelope.opened .letter {
+        opacity: 1;
+        top: 100%;
+        transform: translate(-50%, 20px);
+      }
+
+      .letter-content {
+        opacity: 0;
+        transition: opacity 1s ease-in 1.5s;
+      }
+
+      .envelope.opened .letter-content {
+        opacity: 1;
+      }
+
+      .letter p {
+        line-height: 1.8;
+        color: #3a2428;
+        font-size: 16px;
+        margin-bottom: 15px;
+        text-align: left;
+      }
+
+      .letter .message {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+
+      .letter .signature {
+        margin-top: 30px;
+        text-align: right;
+        font-style: italic;
+        color: #8b4e5a;
+        font-size: 18px;
+      }
+
+      /* Glow effect on envelope */
+      .glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 400px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 182, 193, 0.3) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        animation: pulse 3s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: translate(-50%, -50%) scale(1.1);
+        }
+      }
+
+      /* Scroll indicator for letter */
+      .letter::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .letter::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 3px;
+      }
+
+      .letter::-webkit-scrollbar-thumb {
+        background: rgba(139, 78, 90, 0.3);
+        border-radius: 3px;
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
+        .envelope {
+          width: 280px;
+          height: 175px;
+        }
+
+        .envelope-flap {
+          border-left: 140px solid transparent;
+          border-right: 140px solid transparent;
+          border-top: 105px solid #d4b5b8;
+        }
+
+        .envelope-front {
+          border-left: 140px solid transparent;
+          border-right: 140px solid transparent;
+          border-bottom: 87.5px solid #e8d5d8;
+        }
+
+        .letter {
+          width: 260px;
+          padding: 25px;
+        }
+
+        .letter p {
+          font-size: 14px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .envelope {
+          width: 240px;
+          height: 150px;
+        }
+
+        .envelope-flap {
+          border-left: 120px solid transparent;
+          border-right: 120px solid transparent;
+          border-top: 90px solid #d4b5b8;
+        }
+
+        .envelope-front {
+          border-left: 120px solid transparent;
+          border-right: 120px solid transparent;
+          border-bottom: 75px solid #e8d5d8;
+        }
+
+        .letter {
+          width: 240px;
+          padding: 20px;
+        }
+
+        .letter p {
+          font-size: 13px;
+        }
+      }
+
+      /* Click instruction */
+      .click-instruction {
+        position: absolute;
+        bottom: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255, 182, 193, 0.8);
+        font-size: 14px;
+        font-style: italic;
+        opacity: 0;
+        animation:
+          fadeInInstruction 2s ease-in 2s forwards,
+          gentle-pulse 2s ease-in-out 4s infinite;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      .envelope.opened + .click-instruction {
+        opacity: 0;
+        animation: none;
+      }
+
+      @keyframes fadeInInstruction {
+        to {
+          opacity: 0.8;
+        }
+      }
+
+      @keyframes gentle-pulse {
+        0%,
+        100% {
+          opacity: 0.8;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      /* Typing cursor */
+      .typing-cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1.2em;
+        background-color: #8b4e5a;
+        margin-left: 2px;
+        animation: blink 0.8s step-end infinite;
+        vertical-align: text-bottom;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* Footer */
+      footer {
+        margin-top: auto;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 10px 0;
+        text-align: center;
+        font-size: 14px;
+        color: #333;
+        z-index: 3;
+      }
+
+      footer p {
+        margin: 0;
+        padding: 0;
+      }
