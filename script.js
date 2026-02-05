@@ -58,6 +58,8 @@ usa ka sa mga tao nga nagremind nako everyday nga life is truly worth living. I 
 
 I will always cherish and appreciate you for being the incredible person that you are, dont ever change for anyone. You are perfect just the way you are.
 
+Thankyou for being you, and for letting me be a part of your life.
+
 Happy Hearts day Fio.`;
 
       let hasOpened = false;
